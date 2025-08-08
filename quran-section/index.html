@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Quran Learning — Animated Section</title>
+    <meta name="description" content="A beautiful and animated Quran learning section with Arabic text, transliteration, translation, and subtle animations." />
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&family=Noto+Naskh+Arabic:wght@400;600;700&display=swap" rel="stylesheet" />
+
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <!-- Quran Learning Section -->
+    <section id="quran-learning" class="quran-section">
+      <!-- Animated Background Layer -->
+      <div class="background">
+        <canvas id="starsCanvas" aria-hidden="true"></canvas>
+        <div class="gradient-sheen" aria-hidden="true"></div>
+        <div class="orbs" aria-hidden="true">
+          <span class="orb orb-1"></span>
+          <span class="orb orb-2"></span>
+          <span class="orb orb-3"></span>
+        </div>
+      </div>
+
+      <div class="content container">
+        <div class="section-header reveal">
+          <span class="pill">Learn Quran</span>
+          <h2 class="title">Journey Through the Quran</h2>
+          <p class="subtitle">Read, reflect, and memorize with gentle animations and word-by-word support.</p>
+        </div>
+
+        <div class="panel reveal" role="region" aria-label="Quran learning panel">
+          <div class="panel-header">
+            <div class="meta">
+              <span class="chip" id="meta-surah">Al-Fātiḥah</span>
+              <span class="chip" id="meta-ayah">Ayah <span data-bind="ayahNumber">1</span></span>
+              <button class="chip chip-ghost" id="toggle-theme" aria-pressed="false" title="Toggle theme">🌙 Theme</button>
+            </div>
+
+            <div class="controls" aria-label="Ayah controls">
+              <button class="btn icon" id="btn-prev" title="Previous ayah" aria-label="Previous ayah">⟨</button>
+              <button class="btn" id="btn-random" title="Random ayah" aria-label="Random ayah">Shuffle</button>
+              <button class="btn icon" id="btn-next" title="Next ayah" aria-label="Next ayah">⟩</button>
+            </div>
+          </div>
+
+          <div class="ayah-block">
+            <div class="arabic" id="ayah-arabic" dir="rtl" lang="ar" aria-live="polite"></div>
+            <div class="transliteration" id="ayah-transliteration" aria-live="polite"></div>
+            <div class="translation" id="ayah-translation" aria-live="polite"></div>
+          </div>
+
+          <div class="panel-footer">
+            <div class="legend">
+              <span class="legend-item"><span class="dot dot-focus"></span>Focus word</span>
+              <span class="legend-item"><span class="dot dot-meaning"></span>Meaning tooltip</span>
+            </div>
+
+            <div class="toggles">
+              <label class="toggle">
+                <input type="checkbox" id="toggle-transliteration" checked />
+                <span>Transliteration</span>
+              </label>
+              <label class="toggle">
+                <input type="checkbox" id="toggle-translation" checked />
+                <span>Translation</span>
+              </label>
+              <label class="toggle">
+                <input type="checkbox" id="toggle-reveal" checked />
+                <span>Reveal on scroll</span>
+              </label>
+            </div>
+          </div>
+        </div>
+
+        <!-- Learning Cards -->
+        <div class="learn-grid">
+          <article class="learn-card reveal">
+            <h3 class="learn-title">Word-by-Word</h3>
+            <p class="learn-text">Hover words to view their transliteration and meanings. Build your vocabulary naturally.</p>
+          </article>
+          <article class="learn-card reveal">
+            <h3 class="learn-title">Gentle Animations</h3>
+            <p class="learn-text">Subtle motions guide your attention without distraction.</p>
+          </article>
+          <article class="learn-card reveal">
+            <h3 class="learn-title">Memorization Aids</h3>
+            <p class="learn-text">Cycle through āyāt and use focus mode to internalize the recitation.</p>
+          </article>
+        </div>
+      </div>
+
+      <!-- Decorative calligraphy flourish -->
+      <svg class="flourish" width="0" height="0" viewBox="0 0 100 100" aria-hidden="true">
+        <defs>
+          <linearGradient id="golden" x1="0" x2="1" y1="0" y2="1">
+            <stop offset="0%" stop-color="#f2c265" />
+            <stop offset="100%" stop-color="#ffd38a" />
+          </linearGradient>
+        </defs>
+      </svg>
+    </section>
+
+    <script src="./app.js" defer></script>
+  </body>
+</html>
